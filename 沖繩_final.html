@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 沖繩 7天6夜 孝親慢活自駕遊</title>
+    <style>
+        :root {
+            --primary: #2c7a7b; /* 海洋藍綠 */
+            --secondary: #e6fffa; /* 淺藍底 */
+            --accent: #dd6b20; /* 橘色重點 */
+            --entry-bg: #ebf8ff; /* 入境區塊底色 */
+            --entry-border: #4299e1; /* 入境區塊邊框 */
+            --res-bg: #f0fff4; /* 預約資訊底色 (綠) */
+            --res-border: #48bb78; /* 預約資訊邊框 (綠) */
+            --drive-tag: #e2e8f0; /* 車程標籤底色 (灰) */
+            --backup-bg: #fff5f5; /* 備案區塊底色 (淺紅) */
+            --shop-bg: #fffaf0; /* 購物區塊底色 (米黃) */
+            --villa-bg: #e6fffa; /* 民宿提醒底色 (青) */
+            --text: #2d3748;
+            --bg: #f7fafc;
+            --white: #ffffff;
+            --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #2c7a7b 0%, #319795 100%);
+            color: var(--white);
+            padding: 2rem 1rem;
+            text-align: center;
+            position: relative;
+        }
+
+        h1 { margin: 0; font-size: 1.8rem; }
+        .dates { font-size: 1.1rem; opacity: 0.9; margin-top: 5px; }
+        .tag-container { margin-top: 15px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;}
+        .tag { background: rgba(255,255,255,0.2); padding: 5px 12px; border-radius: 20px; font-size: 0.9rem; }
+
+        /* Sticky Nav */
+        .nav-days {
+            position: sticky;
+            top: 0;
+            background: var(--white);
+            padding: 10px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            white-space: nowrap;
+            overflow-x: auto;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .nav-days a {
+            text-decoration: none;
+            color: var(--text);
+            padding: 8px 12px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin: 0 3px;
+            display: inline-block;
+        }
+        .nav-days a:hover, .nav-days a.active {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+        .nav-days a[href="#shopping"] {
+            background-color: var(--white);
+            color: var(--text);
+        }
+
+        /* Container */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Info Boxes */
+        .info-box {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .notice-box { background-color: #fffaf0; border-left: 5px solid var(--accent); }
+        .notice-title { color: var(--accent); font-weight: bold; margin-bottom: 5px; font-size: 1.1rem;}
+
+        .entry-box { background-color: var(--entry-bg); border-left: 5px solid var(--entry-border); }
+        .entry-title { color: #2b6cb0; font-weight: bold; margin-bottom: 10px; font-size: 1.1rem; }
+        .entry-steps { margin: 0; padding-left: 20px; }
+
+        /* Reservation Detail Box */
+        .res-box {
+            background-color: var(--res-bg);
+            border: 1px solid var(--res-border);
+            color: #22543d;
+            padding: 12px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-size: 0.95rem;
+        }
+        .res-title { font-weight: bold; color: #2f855a; display: flex; align-items: center; gap: 5px; margin-bottom: 5px; }
+        .res-list { list-style: none; padding: 0; margin: 0; }
+        .res-list li { margin-bottom: 3px; display: flex; justify-content: space-between; border-bottom: 1px dashed #cbd5e0; padding-bottom: 2px;}
+        .res-list li:last-child { border-bottom: none; }
+        .res-val { font-weight: bold; }
+
+        /* Backup Options Box */
+        .backup-box {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: var(--backup-bg);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            border: 1px dashed #feb2b2;
+        }
+        .backup-title {
+            font-weight: bold;
+            color: #c53030;
+            margin-bottom: 5px;
+            display: block;
+        }
+        .backup-category {
+            font-weight: bold;
+            color: #742a2a;
+            margin-top: 8px;
+            margin-bottom: 4px;
+            font-size: 0.85rem;
+            border-bottom: 1px solid #fc8181;
+            display: inline-block;
+        }
+        .backup-item {
+            margin-bottom: 6px;
+            line-height: 1.4;
+        }
+
+        /* Shopping Box */
+        .shop-box {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: var(--shop-bg);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            border: 1px solid #ecc94b;
+        }
+        .shop-title {
+            font-weight: bold;
+            color: #b7791f;
+            margin-bottom: 5px;
+            display: block;
+        }
+        .shop-item {
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px dotted #e2e8f0;
+        }
+        .shop-item:last-child { border-bottom: none; }
+
+        /* Villa Alert Box */
+        .villa-box {
+            background-color: var(--villa-bg);
+            border-left: 5px solid #319795;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            color: #285e61;
+        }
+        
+        /* Day Section */
+        .day-section { margin-bottom: 40px; scroll-margin-top: 80px; }
+        .day-header { display: flex; align-items: center; margin-bottom: 15px; border-bottom: 2px solid var(--primary); padding-bottom: 5px; }
+        .day-badge { background-color: var(--primary); color: white; padding: 5px 15px; border-radius: 5px; font-weight: bold; margin-right: 15px; }
+        .day-title { font-size: 1.2rem; font-weight: bold; color: var(--primary); }
+
+        /* Timeline Items */
+        .timeline { position: relative; padding-left: 20px; }
+        .timeline-item { position: relative; background: var(--white); border-radius: 10px; padding: 15px; margin-bottom: 15px; box-shadow: var(--card-shadow); border-left: 4px solid transparent; }
+        .timeline-item.stay { border-left-color: #805ad5; }
+        .timeline-item.food { border-left-color: #dd6b20; }
+        .timeline-item.play { border-left-color: #38a169; }
+        .timeline-item.move { border-left-color: #3182ce; }
+        .timeline-item.opt { border-left-color: #ed64a6; }
+        .timeline-item.shop { border-left-color: #ed8936; }
+
+        .time { font-weight: bold; color: var(--primary); font-size: 1.1rem; margin-bottom: 5px; display: block; }
+        .activity-name { font-size: 1.15rem; font-weight: bold; margin-bottom: 5px; }
+        .desc { font-size: 0.95rem; color: #555; margin-bottom: 10px; }
+        .note { background-color: #edf2f7; padding: 8px; border-radius: 5px; font-size: 0.9rem; color: #4a5568; margin-top: 5px; }
+        .note strong { color: #e53e3e; }
+
+        /* Buttons */
+        .map-btn { display: inline-block; background-color: #4285f4; color: white; text-decoration: none; padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; margin-top: 5px; margin-right: 5px; transition: 0.2s; }
+        .map-btn:hover { background-color: #3367d6; opacity: 0.9; }
+        .shuttle-btn { background-color: var(--accent); }
+        .entry-btn { background-color: #2b6cb0; }
+        .hotel-btn { background-color: #805ad5; }
+        .backup-link { font-size: 0.75rem; color: #e53e3e; text-decoration: none; margin-left: 3px; border: 1px solid #e53e3e; padding: 0px 5px; border-radius: 8px; white-space: nowrap; }
+        .shop-link { font-size: 0.75rem; color: #b7791f; text-decoration: none; margin-left: 3px; border: 1px solid #b7791f; padding: 0px 5px; border-radius: 8px; white-space: nowrap; }
+        .small-link { font-size: 0.85rem; color: #3182ce; text-decoration: none; margin-left: 5px;}
+
+        /* Driving Info Tag */
+        .drive-info {
+            display: inline-block;
+            background-color: var(--drive-tag);
+            color: #4a5568;
+            font-size: 0.85rem;
+            padding: 3px 10px;
+            border-radius: 15px;
+            margin-top: 8px;
+            font-weight: bold;
+            border: 1px solid #cbd5e0;
+        }
+        
+        /* Checklist Style */
+        .checklist { list-style: none; padding: 0; margin: 0; }
+        .checklist li { display: flex; align-items: flex-start; margin-bottom: 8px; }
+        .checklist li:before { content: '⬜'; margin-right: 10px; font-size: 1.1rem; }
+
+        footer { text-align: center; padding: 30px; color: #718096; font-size: 0.9rem; border-top: 1px solid #e2e8f0; }
+        @media (max-width: 600px) { .day-header { flex-direction: column; align-items: flex-start; } .day-badge { margin-bottom: 5px; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>2026 沖繩孝親慢活自駕遊</h1>
+    <div class="dates">2026/02/20 (五) ~ 02/26 (四)</div>
+    <div class="tag-container">
+        <span class="tag">🚗 5人自駕 (Toyota Voxy)</span>
+        <span class="tag">👴 含3位長輩</span>
+        <span class="tag">🏨 住：JR九州 & 名護 AFP Villa</span>
+    </div>
+</header>
+
+<div class="nav-days">
+    <a href="#day1">Day 1 那霸</a>
+    <a href="#day2">Day 2 市區</a>
+    <a href="#day3">Day 3 中部</a>
+    <a href="#day4">Day 4 移動</a>
+    <a href="#day5">Day 5 水族</a>
+    <a href="#day6">Day 6 古宇利</a>
+    <a href="#day7">Day 7 回程</a>
+    <a href="#shopping">🛍️ 購物清單</a>
+	<a href="#packing">🧳 行李</a>
+</div>
+
+<div class="container">
+
+    <div class="info-box entry-box">
+        <div class="entry-title">🇯🇵 日本入境必填 (Visit Japan Web)</div>
+        <p style="margin-top:0; font-size:0.95rem;">建議於出發前 <strong>2 週</strong> 完成填寫，以加速入境通關。</p>
+        <ol class="entry-steps">
+            <li>註冊帳號：一位代表 (如您) 註冊即可。</li>
+            <li>登錄資訊：填寫「入境審查」與「海關申報」。<br><em>*長輩可加入您的帳號下的「同行家人」，由您統一操作切換 QR Code。</em></li>
+            <li><strong>截圖保存</strong>：取得 <strong>QR Code (黃色/藍色)</strong> 後，請務必截圖存在手機相簿 (避免機場沒網路)。</li>
+        </ol>
+        <a href="https://vjw-lp.digital.go.jp/zh-hant/" target="_blank" class="map-btn entry-btn">🔗 前往 Visit Japan Web 官網</a>
+    </div>
+
+    <div class="info-box notice-box">
+        <div class="notice-title">⚠️ 必設鬧鐘！餐廳訂位提醒</div>
+        <ul>
+            <li><strong>POSILLIPO：</strong>已完成預約。</li>
+            <li><strong>幸福鬆餅：</strong>用餐日 2 週前 (台灣時間前一天 23:00)。</li>
+            <li><strong>琉球的牛：</strong>已完成預約。</li>
+            <li><strong>百年古家 大家：</strong>已完成預約。</li>
+        </ul>
+        <div class="note" style="background:transparent; padding:0; color: #c53030;">
+            <strong>🚗 行李注意：</strong>Toyota Voxy 第三排需收折一張椅子才放得下 5 人行李。請攜帶軟包或登機箱，避免全大硬殼箱。預計攜帶兩大、三小行李箱
+        </div>
+    </div>
+
+    <div id="day1" class="day-section">
+        <div class="day-header">
+            <span class="day-badge">2/20 (五) Day 1</span>
+            <span class="day-title">抵達那霸、POSILLIPO、國際通</span>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item move">
+                <span class="time">09:15</span>
+                <div class="activity-name">✈️ 抵達那霸機場</div>
+                <div class="desc">辦理入境手續，前往國內線轉搭接駁車。</div>
+                <div class="note">
+                    <strong>🥪 抵達點心 (若太餓可先買)：</strong><br>
+                    <strong>豬肉蛋飯糰 (機場店)：</strong>國內線航廈 1F，接駁車站旁。<br>
+                    <strong>JEF 苦瓜漢堡 (豐見城店)：</strong>離 OTS 租車不遠的在地速食。
+                </div>
+                <a href="https://www.otsinternational.jp/otsrentacar/cn/okinawa/pickup/naha-airport-international/" target="_blank" class="map-btn shuttle-btn">🚌 OTS 接駁車位置圖</a>
+            </div>
+            <div class="timeline-item move">
+                <span class="time">11:15</span>
+                <div class="activity-name">🚗 (預估) OTS 臨空豐崎店 取車</div>
+                
+                <div class="res-box">
+                    <div class="res-title">📝 租車預約確認 (已預訂)</div>
+                    <ul class="res-list">
+                        <li><span>預約號碼</span><span class="res-val">OTS1383170</span></li>
+                        <li><span>預約姓名</span><span class="res-val">CHEN KUAN-HUNG</span></li>
+                        <li><span>車輛等級</span><span class="res-val">WCX 級 (Toyota Voxy)</span></li>
+                        <li><span>現場支付</span><span class="res-val" style="color:#e53e3e;">¥146,570</span></li>
+                    </ul>
+                </div>
+
+                <div class="desc">櫃檯手續、檢查車況。*預抓 2 小時通關含接駁。</div>
+				<div class="desc">務必攜帶：①本國駕駛執照、②日文譯本、③護照</div>
+                <a href="https://maps.app.goo.gl/Msi9qYdLC4C7oDmh9" target="_blank" class="map-btn">📍 Google Map</a>
+                <br>
+                <span class="drive-info">🚗 車程：約 15 分鐘 (6 km) 往瀨長島</span>
+            </div>
+            
+            <div class="timeline-item food">
+                <span class="time">12:00</span>
+                <div class="activity-name">🍴 (正餐) POSILLIPO 義式海景餐廳</div>
+                
+                <div class="res-box">
+                    <div class="res-title">📝 預約確認 (戶外座)</div>
+                    <ul class="res-list">
+                        <li><span>訂位人</span><span class="res-val">Chou Yun Hsuan</span></li>
+                        <li><span>訂位方式</span><span class="res-val">Visa</span></li>
+                        <li><span>人數</span><span class="res-val">5人</span></li>
+                        <li><span>Email</span><span class="res-val">chu771004@gmail</span></li>
+                    </ul>
+                </div>
+
+                <div class="desc">享受 300 度無敵海景與義式料理。</div>
+                <div class="note">
+                    <strong>🚗 攻略：</strong>請務必<strong>開車上山頂</strong>，停在餐廳門口專用停車場，避免爬樓梯。
+                </div>
+                <a href="https://www.huge.co.jp/restaurant/posillipo-cucina-meridionale" target="_blank" class="map-btn">🌐 官方網站</a>
+                <a href="https://maps.app.goo.gl/X2wqN72yB4QNokfu8" target="_blank" class="map-btn">📍 Google Map</a>
+            </div>
+
+            <div class="timeline-item food">
+                <span class="time">14:00</span>
+                <div class="activity-name">🥞 (甜點) 幸福鬆餅 (A Happy Pancake)</div>
+                <div class="desc">人氣舒芙蕾鬆餅 (Umikaji Terrace 3F No.32)。</div>
+                <div class="note">
+                    <strong>🚶‍♂️ 動線建議：</strong>吃完午餐後，直接從 POSILLIPO (山頂) 沿著旁邊樓梯/坡道<strong>「往下走」</strong>到 3 樓，這比從 1 樓爬上來輕鬆很多。<br>
+                    <strong>🍰 點餐：</strong>建議 3-4 人 Share 一份即可。
+                </div>
+                <a href="https://magia.tokyo/" target="_blank" class="map-btn">🌐 預約官網</a>
+                <br>
+                <span class="drive-info">🚗 車程：約 20 分鐘 (7 km) 往那霸市區</span>
+            </div>
+
+            <div class="timeline-item stay">
+                <span class="time">16:00</span>
+                <div class="activity-name">🏨 飯店 Check-in & 休息</div>
+                <div class="desc">可視狀況午睡/休息 2 小時。</div>
+                <div class="note">
+                    <strong>JR九州Blossom那霸酒店 (JR Kyushu Hotel Blossom Naha)</strong><br>
+                    位於國際通核心地段，步行 1 分鐘即達鬧區。
+                </div>
+                <a href="https://maps.app.goo.gl/UKRJkpacQHhfDvfh8" target="_blank" class="map-btn hotel-btn">🏨 飯店位置</a>
+            </div>
+
+            <div class="timeline-item opt">
+                <span class="time">16:30 (備案)</span>
+                <div class="activity-name">🌸 市區輕鬆散步 (若體力許可)</div>
+                <div class="desc">Check-in 後若不累，可選擇以下一個點散步：</div>
+                <ul style="padding-left: 20px; margin: 10px 0;">
+                    <li style="margin-bottom: 8px;">
+                        <strong>🌿 福州園：</strong>精緻的中式庭園，有流水涼亭，適合慢慢拍照 (門票約 ¥200)。
+                        <a href="https://www.google.com/maps/search/?api=1&query=Fukushuen+Garden+Naha" target="_blank" class="small-link">📍地圖</a>
+                    </li>
+                    <li style="margin-bottom: 8px;">
+                        <strong>🌸 與儀公園：</strong>那霸著名的賞櫻勝地 (寒緋櫻)，有在地公園的悠閒感。
+                        <a href="https://www.google.com/maps/search/?api=1&query=Yogi+Park+Naha" target="_blank" class="small-link">📍地圖</a>
+                    </li>
+                    <li>
+                        <strong>🌳 漫湖公園：</strong>有紅樹林濕地步道與櫻花林，生態豐富，適合喜歡自然的長輩。
+                        <a href="https://www.google.com/maps/search/?api=1&query=Manko+Park+Naha" target="_blank" class="small-link">📍地圖</a>
+                    </li>
+                </ul>
+                <div class="note">
+                    <strong>🚗 交通建議：</strong>這三個點離國際通都不遠，建議<strong>搭計程車</strong>前往 (約 ¥1000 內)，省去開車找車位的麻煩。
+                </div>
+            </div>
+
+            <div class="timeline-item food">
+                <span class="time">19:00</span>
+                <div class="activity-name">🍴 (已訂位) 琉球的牛 那霸國際通店</div>
+                
+                <div class="res-box">
+                    <div class="res-title">📝 預約確認 (晚餐)</div>
+                    <ul class="res-list">
+                        <li><span>訂位人</span><span class="res-val">陳寬鴻</span></li>
+                        <li><span>訂位ID</span><span class="res-val">57MMCH (Tablecheck)</span></li>
+                        <li><span>人數</span><span class="res-val">5人</span></li>
+                        <li><span>Email</span><span class="res-val">hung7893@gmail</span></li>
+                    </ul>
+                </div>
+
+                <div class="desc">原訂備案與逛街資訊：</div>
+                
+                <div class="backup-box">
+                    <span class="backup-title">💡 國際通周邊美食備案大全</span>
+                    
+                    <span class="backup-category">🥩 坐得舒服 (燒肉/牛排/鐵板燒)</span>
+                    <div class="backup-item">
+                        <strong>燒肉家 (Yakinikuya)</strong> (網友推薦燒肉) <a href="https://maps.app.goo.gl/Pkp6V3PXJ21sYgMo9" target="_blank" class="backup-link">地圖</a>
+                    </div>
+                    <div class="backup-item">
+                        <strong>Buchi Kumojiten (ぶち 久茂地店)</strong> (網友推薦燒肉) <a href="https://www.google.com/maps/search/Buchi+Kumojiten" target="_blank" class="backup-link">地圖</a>
+                    </div>
+                    <div class="backup-item">
+                        <strong>Jack's Steak House (傑克牛排)</strong> <a href="https://www.google.com/maps/search/Jack's+Steak+House+Naha" target="_blank" class="backup-link">地圖</a>
+                    </div>
+                    <div class="backup-item">
+                        <strong>炸牛 元村 (那霸店)</strong> <a href="https://www.google.com/maps/search/Gyukatsu+Motomura+Naha" target="_blank" class="backup-link">地圖</a>
+                    </div>
+
+                    <span class="backup-category">🌮 特色體驗 (漢堡/塔可/拉麵)</span>
+                    <div class="backup-item">
+                        <strong>JAM'S TACOS</strong> <a href="https://www.google.com/maps/search/JAM'S+TACOS+Naha" target="_blank" class="backup-link">地圖</a>
+                    </div>
+                    <div class="backup-item">
+                        <strong>JEF Burger</strong> (必吃苦瓜漢堡!) <a href="https://www.google.com/maps/search/JEF+Burger+Naha" target="_blank" class="backup-link">地圖</a>
+                    </div>
+                    <div class="backup-item">
+                        <strong>一蘭拉麵</strong> (拉麵經典) <a href="https://www.google.com/maps/search/Ichiran+Naha" target="_blank" class="backup-link">地圖</a>
+                    </div>
+                    <div class="backup-item">
+                        <strong>暖暮拉麵</strong> (注意排隊) <a href="https://maps.app.goo.gl/P6zc9ypTSMZ4GKTt5" target="_blank" class="backup-link">地圖</a>
+                    </div>
+                    
+                    <div class="backup-item">
+                        <strong>國際通屋台村</strong> (氣氛好但座位窄，店家要找一下) <a href="https://www.google.com/maps/search/Kokusai+Dori+Yataimura" target="_blank" class="backup-link">地圖</a>
+                    </div>
+
+                    <span class="backup-category">🍦 散步點心</span>
+                    <div class="backup-item">
+                        <strong>Calbee+ (現炸薯條)</strong> <a href="https://www.google.com/maps/search/Calbee+Plus+Okinawa" target="_blank" class="backup-link">地圖</a>
+                    </div>
+                    <div class="backup-item">
+                        <strong>塩屋 (Yukio 雪鹽冰)</strong> <a href="https://www.google.com/maps/search/Yukio+Salt+Naha" target="_blank" class="backup-link">地圖</a>
+                    </div>
+                    <div class="backup-item">
+                        <strong>花生豆腐專門店 (Jimami Tofu)</strong> <a href="https://maps.app.goo.gl/cxPxy8hvt1qg6XFd7" target="_blank" class="backup-link">地圖</a>
+                    </div>
+                </div>
+
+                <div class="shop-box">
+                    <span class="shop-title">🛒 在地超市與採買攻略</span>
+                    <div class="shop-item">
+                        <strong>RYUBO 食品館 (B1)</strong>：百貨地下街，適合買高級水果、熟食便當、精緻伴手禮。<br>
+                        <em>營業時間：10:00-22:00</em> <a href="https://maps.app.goo.gl/4S2E7PXSbSxWCA3P9" target="_blank" class="shop-link">地圖</a>
+                    </div>
+                    <div class="shop-item">
+                        <strong>MaxValu (牧志店)</strong>：24小時大型超市，離國際通近，半夜補貨首選。<br>
+                        <em>營業時間：24H</em> <a href="https://maps.app.goo.gl/V8sTPQVec2anqWaR8" target="_blank" class="shop-link">地圖</a>
+                    </div>
+                    <div class="shop-item">
+                        <strong>世豊商店</strong>：壺屋附近的傳統雜貨店，老闆娘是台灣人，伴手禮便宜。<br>
+                        <em>營業時間：08:00-18:00 (週日休)</em> <a href="https://maps.app.goo.gl/GZB6s5qarT1itcqb8" target="_blank" class="shop-link">地圖</a>
+                    </div>
+                    <div class="shop-item">
+                        <strong>Donki 壺川店</strong>：推薦去這間！好停車、平面好逛，不用在國際通店擠。<br>
+                        <em>營業時間：09:00-03:00</em> <a href="https://maps.app.goo.gl/RgmeV1ViYBHVVj5V6" target="_blank" class="shop-link">地圖</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="day2" class="day-section">
+        <div class="day-header">
+            <span class="day-badge">2/21 (六) Day 2</span>
+            <span class="day-title">波上宮、牧志市場、漫遊</span>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item food">
+                <span class="time">09:00</span>
+                <div class="activity-name">早餐 (市區美食巡禮)</div>
+                <div class="desc">不用跑遠，飯店附近就有好料。推薦選項：</div>
+                
+                <div class="backup-box" style="margin-top: 5px;">
+                    <div class="backup-item">
+                        <strong>C&C Breakfast</strong> (夏威夷鬆餅/三明治) <a href="https://maps.app.goo.gl/Jgd3d1A9pRbY5quD9" target="_blank" class="backup-link">地圖</a>
+                    </div>
+                    <div class="backup-item">
+                        <strong>豬肉蛋飯糰 (牧志市場店)</strong> (經典沖繩早餐) <a href="https://maps.app.goo.gl/jDkKUM5UtDbK9bxy7" target="_blank" class="backup-link">地圖</a>
+                    </div>
+                    <div class="backup-item">
+                        <strong>oHacorté Bakery</strong> (泉崎店，早午餐麵包) <a href="https://maps.app.goo.gl/jQiBYgjrQzVj1jWv9" target="_blank" class="backup-link">地圖</a>
+                    </div>
+                    <div class="backup-item">
+                        <strong>花Hana商店 (花はな商店)</strong> (進化系沖繩麵) <a href="https://maps.app.goo.gl/kQjfzSFSb7aWTZPo9" target="_blank" class="backup-link">地圖</a>
+                    </div>
+                    <div class="backup-item">
+                        <strong>JEF Burger (Sunrise Naha店)</strong> (苦瓜漢堡，早晨營業) <a href="https://maps.app.goo.gl/YK8EuyYHvwdSW2wp6" target="_blank" class="backup-link">地圖</a>
+                    </div>
+                </div>
+
+                <br>
+                <span class="drive-info">🚗 車程：約 10-30 分鐘 </span>
+            </div>
+            <div class="timeline-item play">
+                <span class="time">10:00</span>
+                <div class="activity-name">⛩️ 波上宮</div>
+                <div class="note">車子直接開上去，停在鳥居旁停車場，減少爬坡。</div>
+                <a href="https://www.google.com/maps/search/Naminoue+Shrine" target="_blank" class="map-btn">📍 Google Map</a>
+                <br>
+                <span class="drive-info">🚗 車程：約 10 分鐘 (2.5 km)</span>
+            </div>
+            <div class="timeline-item food">
+                <span class="time">12:00</span>
+                <div class="activity-name">🍴 牧志公設市場</div>
+                <div class="desc">午餐：1F 挑海鮮，2F 代客料理。</div>
+                
+                <div class="backup-box" style="margin-top: 5px; background-color: #f7fafc; border-color: #cbd5e0;">
+                    <div class="backup-item" style="border:none;">
+                        <strong>必吃重點：</strong>
+                        <ul style="margin: 5px 0; padding-left: 20px;">
+                            <li><strong>現挑海鮮 (1F) + 代客料理 (2F)：</strong>新鮮現煮，長輩最愛。</li>
+                            <li><strong>步的沙翁 (Ayumi Sata Andagi)：</strong>(2F) 外酥內軟的傳統甜甜圈，每日限量。<a href="https://maps.app.goo.gl/E4w5BJjnS2Bfb838A" target="_blank" class="shop-link">地圖</a></li>
+                            <li><strong>老爺爺香檸汁：</strong>(2F 角落) 現榨沖繩特產 Shekwasha 果汁，酸甜解膩。<a href="https://maps.app.goo.gl/KYcqTVt5NDG5dobW7" target="_blank" class="shop-link">地圖</a></li>
+                            <li><strong>H&B Gelato：</strong>(1F/2F) 使用沖繩在地水果 (紅芋/芒果) 製作的義式冰淇淋與奶昔。<a href="https://maps.app.goo.gl/C8PFShzqQRJ65NcF6" target="_blank" class="shop-link">地圖</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <a href="https://www.google.com/maps/search/Makishi+Public+Market" target="_blank" class="map-btn">📍 Google Map</a>
+            </div>
+            <div class="timeline-item stay">
+                <span class="time">14:00</span>
+                <div class="desc">🛌 若累了可回飯店休息</div>
+                <div class="note">
+                    <strong>JR九州Blossom那霸酒店 (JR Kyushu Hotel Blossom Naha)</strong><br>
+                </div>
+                <a href="https://maps.app.goo.gl/UKRJkpacQHhfDvfh8" target="_blank" class="map-btn hotel-btn">🏨 飯店位置</a>
+            </div>
+
+            <div class="timeline-item opt">
+                <span class="time">14:30 (備案)</span>
+                <div class="activity-name">🏺 壺屋通 (Yachimun Street) 散策</div>
+                <div class="desc">若不想在飯店睡覺，這裡是很棒的散步選擇：</div>
+                <ul style="padding-left: 20px; margin: 10px 0;">
+                    <li style="margin-bottom: 8px;">
+                        <strong>古樸街道：</strong>保留琉球石疊路與赤瓦屋頂，氣氛寧靜，不像國際通吵雜。
+                        <a href="https://maps.app.goo.gl/nuBe3C3Mi9aGwmNH8" target="_blank" class="small-link">📍地圖</a>
+                    </li>
+                    <li style="margin-bottom: 8px;">
+                        <strong>陶藝巡禮：</strong>有很多精緻的小店，可以買像招福獅 (Shisa) 或陶杯當紀念品。
+                    </li>
+                    <li>
+                        <strong>下午茶：</strong> <strong>Uchina Chataya Bukubuku</strong> (茶屋) 或 <strong>Nanairo</strong> (南窯咖啡)。
+                        <a href="https://maps.app.goo.gl/wagccmDG6s6ATJjcA" target="_blank" class="small-link">📍地圖</a>
+                        <a href="https://maps.app.goo.gl/Wr6PcWbaJSd96NPCA" target="_blank" class="small-link">📍地圖</a>
+                    </li>
+                </ul>
+                <div class="note">
+                    <strong>⚠️ 腳力提醒：</strong>路面是石板路且有微坡度，請穿好走的鞋。
+                </div>
+            </div>
+
+            <div class="timeline-item food">
+                <span class="time">18:30</span>
+                <div class="activity-name">🍴 (已訂位) Jam's Tacos 或 Steak 88</div>
+                
+                <div class="res-box" style="margin-bottom: 10px;">
+                    <div class="res-title">📝 Jam's Tacos 國際通店</div>
+                    <ul class="res-list">
+                        <li><span>訂位人</span><span class="res-val">周</span></li>
+                        <li><span>訂位方式</span><span class="res-val">Visa</span></li>
+                        <li><span>人數</span><span class="res-val">5人</span></li>
+                        <li><span>Email</span><span class="res-val">chu771004@gmail</span></li>
+                    </ul>
+                </div>
+
+                <div class="res-box">
+                    <div class="res-title">📝 Steak 88 松尾店</div>
+                    <ul class="res-list">
+                        <li><span>訂位人</span><span class="res-val">周芸瑄</span></li>
+                        <li><span>訂位ID</span><span class="res-val">REQVP3 (Tablecheck)</span></li>
+                        <li><span>人數</span><span class="res-val">5人</span></li>
+                        <li><span>Email</span><span class="res-val">chu771004@gmail</span></li>
+                    </ul>
+                </div>
+
+                <div class="desc">可補吃昨晚沒吃到的清單 (參考 Day 1 晚餐備案)。</div>
+                <div class="note">住宿：JR九州 Blossom 那霸 (續住)</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="day3" class="day-section">
+        <div class="day-header">
+            <span class="day-badge">2/22 (日) Day 3</span>
+            <span class="day-title">美國村、琉球的牛</span>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item move">
+                <span class="time">09:00</span>
+                <div class="activity-name">🚗 出發 (不用退房)</div>
+                <div class="desc">輕裝往北，行李放飯店。</div>
+                <span class="drive-info">🚗 車程：約 25 分鐘 (9 km)</span>
+            </div>
+            
+            <div class="timeline-item play">
+                <span class="time">10:00</span>
+                <div class="activity-name">🎡 美國村 (American Village)</div>
+                <div class="desc">散步、看夕陽、買小狗袋子。</div>
+                <div class="note">下午茶：The Calif Kitchen Okinawa (鬆餅) 或 Zhyvago Coffee。</div>
+                <a href="https://www.google.com/maps/search/American+Village+Okinawa" target="_blank" class="map-btn">📍 Google Map</a>
+                <br>
+                <span class="drive-info">🚗 車程：約 3 分鐘 (1 km)</span>
+            </div>
+            
+            <div class="timeline-item food">
+                <span class="time">12:30</span>
+                <div class="activity-name">🍴 午餐：美國村周邊美食</div>
+                <div class="backup-box">
+                    <span class="backup-title">💡 美國村周邊美食備案</span>
+                    <div class="backup-item">
+                        <strong>Red Lobster (北谷店)</strong>：美式龍蝦餐廳，座位寬敞舒適，適合長輩。
+                        <a href="https://www.google.com/maps/search/?api=1&query=Red+Lobster+Okinawa+Chatan" target="_blank" class="backup-link">📍地圖</a>
+                    </div>
+                    <div class="backup-item">
+                        <strong>迴轉壽司市場 (美浜店)</strong>：人氣迴轉壽司，就在美國村入口，需現場候位。
+                        <a href="https://www.google.com/maps/search/?api=1&query=Gourmet+Sushi+Mihama" target="_blank" class="backup-link">📍地圖</a>
+                    </div>
+                    <div class="backup-item">
+                        <strong>Steak House 88</strong>：人氣牛排店。
+                        <a href="https://maps.app.goo.gl/gUbZeJpMESRe6Aok6" target="_blank" class="backup-link">📍地圖</a>
+                    </div>
+                    <div class="backup-item">
+                        <strong>Four Seasons Mihama Branch</strong>：和牛鐵板燒。
+                        <a href="https://maps.app.goo.gl/TendzQ62CdC57HmM6" target="_blank" class="backup-link">📍地圖</a>
+                    </div>
+                    <div class="backup-item">
+                        <strong>A&W</strong>：人氣漢堡店 (但名護的a&w比較復古)。
+                        <a href="https://maps.app.goo.gl/e86ZqYphJzj83ycP9" target="_blank" class="backup-link">📍地圖</a>
+                    </div>
+                </div>
+                <br>
+                <span class="drive-info">🚗 車程：約 3 分鐘 (1 km)</span>
+            </div>
+
+            <div class="timeline-item food">
+                <span class="time">18:00</span>
+                <div class="activity-name">🍴 (已訂位) 琉球之牛 (北谷店)</div>
+                
+                <div class="res-box">
+                    <div class="res-title">📝 美國村晚餐預約</div>
+                    <ul class="res-list">
+                        <li><span>訂位人</span><span class="res-val">陳寬鴻</span></li>
+                        <li><span>訂位ID</span><span class="res-val">VDXE9E (Tablecheck)</span></li>
+                        <li><span>人數</span><span class="res-val">5人</span></li>
+                        <li><span>Email</span><span class="res-val">hung7893@gmail</span></li>
+                    </ul>
+                </div>
+                
+                <div class="note"><strong>⚠️ 務必預約！</strong> 雖然離美國村近，請開車載長輩至門口。</div>
+                <a href="https://www.google.com/maps/search/Ryukyu+no+Ushi+Chatan" target="_blank" class="map-btn">📍 Google Map</a>
+
+                <br>
+                <span class="drive-info">🚗 車程：約 40 分鐘 (16 km) 回那霸</span>
+            </div>
+            <div class="timeline-item stay">
+                <span class="time">19:30</span>
+                <div class="activity-name">🚗 開車回那霸飯店</div>
+                <div class="note">住宿：JR九州 Blossom 那霸 (續住)</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="day4" class="day-section">
+        <div class="day-header">
+            <span class="day-badge">2/23 (一) Day 4</span>
+            <span class="day-title">萬座毛、海中公園 (搬家日)</span>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item move">
+                <span class="time">10:00</span>
+                <div class="activity-name">🚗 退房 & 北上</div>
+                <div class="desc">行李全上車。</div>
+                <br>
+                <span class="drive-info">🚗 車程：約 50 分鐘 (48 km) *走高速公路</span>
+            </div>
+            <div class="timeline-item play">
+                <span class="time">11:30</span>
+                <div class="activity-name">🌊 萬座毛</div>
+                <div class="desc">走平緩步道，或在遊客中心 2F 坐著看海。</div>
+                <a href="https://www.google.com/maps/search/Manzamo" target="_blank" class="map-btn">📍 Google Map</a>
+                <br>
+                <span class="drive-info">🚗 車程：約 25 分鐘 (16 km)</span>
+            </div>
+            <div class="timeline-item food">
+                <span class="time">12:30</span>
+                <div class="activity-name">🍴 午餐：宮里沖繩麵 (宮里そば)</div>
+                <div class="note">
+                    <strong>✅ 推薦：</strong>停車方便、位子多、不用排隊。<br>
+                </div>
+                <a href="https://maps.app.goo.gl/LBuytkpE1rkAryPXA" target="_blank" class="map-btn">📍 Google Map</a>
+                
+                <div class="backup-box">
+                    <span class="backup-title">💡 午餐備案 (名護市區)</span>
+                    <div class="backup-item">
+                        <strong>岸本食堂 (八重岳店)</strong>：百年老店分店，停車比本店方便。
+                        <a href="https://maps.app.goo.gl/37C2uqCohCht75kf6" target="_blank" class="backup-link">📍地圖</a>
+                    </div>
+                    <div class="backup-item">
+                        <strong>A&W (名護店)</strong>：美式復古快餐，車位多，可試試 Root Beer。
+                        <a href="https://maps.app.goo.gl/fkcnRRSXT4FpSYB57" target="_blank" class="backup-link">📍地圖</a>
+                    </div>
+                    <div class="backup-item">
+                        <strong>暖暮拉麵 (名護店)</strong>：人氣排隊拉麵。
+                        <a href="https://maps.app.goo.gl/WGgBAuFc3TT4Mw3a8" target="_blank" class="backup-link">📍地圖</a>
+                    </div>
+                    <div class="backup-item">
+                        <strong>燒肉五苑 (名護店)</strong>：燒肉吃到飽。
+                        <a href="https://maps.app.goo.gl/u7xXf2AW9qLQxsti8" target="_blank" class="backup-link">📍地圖</a>
+                    </div>
+                    <div class="backup-item">
+                        <strong>とびきりステーキ ~Tobikiri Steak~</strong>：牛排。
+                        <a href="https://maps.app.goo.gl/7VRtrhZyKN8onumW9" target="_blank" class="backup-link">📍地圖</a>
+                    </div>					
+                </div>
+
+                <br>
+                <span class="drive-info">🚗 車程：約 20 分鐘 (10 km) *稍微往南回開一點</span>
+            </div>
+            <div class="timeline-item play">
+                <span class="time">14:00</span>
+                <div class="activity-name">🐠 部瀨名海中公園</div>
+                <div class="desc">海中展望塔、搭玻璃船。</div>
+                <div class="note"><strong>必搭：</strong>紅色復古接駁巴士 (免費)，直接載去塔邊，不用走路。</div>
+                <a href="https://maps.app.goo.gl/H5qmsYjVPTMSTtg3A" target="_blank" class="map-btn">📍 Google Map</a>
+                <br>
+                <span class="drive-info">🚗 車程：約 30 分鐘 (18 km)</span>
+            </div>
+            
+            <div class="timeline-item stay">
+                <span class="time">16:30</span>
+                <div class="activity-name">🏨 民宿 Check-in (名護)</div>
+                
+                <div class="villa-box">
+                    <strong>Riverside Yofuke AFP Villa (與那原河畔AFP別墅)</strong><br>
+                    地址：Yofuke 517, Nago <a href="https://maps.app.goo.gl/kDe56qxADFjmRVj98" target="_blank" class="small-link">📍地圖</a><br>
+                    ⚠️ <strong>自助入住 (Self Check-in)</strong>：<br>
+                    請務必在出發前檢查 Email，獲取<strong>大門密碼</strong>與入住指南。現場無櫃檯。
+                </div>
+
+                <div class="desc">晚餐：可去附近的 <strong>燒肉五苑 名護店</strong> 或超市買食材回別墅煮。</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="day5" class="day-section">
+        <div class="day-header">
+            <span class="day-badge">2/24 (二) Day 5</span>
+            <span class="day-title">阿古豬、水族館、福木林道</span>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item move">
+                <span class="time">09:45</span>
+                <div class="activity-name">🚗 飯店出發</div>
+                <div class="desc">讓長輩睡飽一點再出門。</div>
+                <br>
+                <span class="drive-info">🚗 車程：約 20 分鐘 (10 km)</span>
+            </div>
+            <div class="timeline-item food">
+                <span class="time">11:00</span>
+                <div class="activity-name">🍴 (已訂位) 百年古家 大家 (Ufuya)</div>
+                
+                <div class="res-box">
+                    <div class="res-title">📝 阿古豬預約確認</div>
+                    <ul class="res-list">
+                        <li><span>訂位人</span><span class="res-val">周芸瑄</span></li>
+                        <li><span>訂位ID</span><span class="res-val">DLDE3F (Tablecheck)</span></li>
+                        <li><span>人數</span><span class="res-val">5人</span></li>
+                        <li><span>Email</span><span class="res-val">chu771004@gmail</span></li>
+                    </ul>
+                    <a href="https://www.tablecheck.com/zh-TW/reservations/DLDE3F" target="_blank" class="map-btn" style="background-color: #b83280; width: 92%; text-align: center; margin-top: 10px;">🔗 TableCheck 訂位詳情</a>
+                </div>
+
+                <div class="desc">阿古豬涮涮鍋。</div>
+                <div class="note"><strong>⚠️ 必做：</strong>停車場坡度大，請搭乘店家的<strong>無人接駁車</strong>上下山。</div>
+                <a href="https://maps.app.goo.gl/eZwKAL7qJdXriM1E9" target="_blank" class="map-btn">📍 Google Map</a>
+                
+                <div class="backup-box">
+                    <span class="backup-title">💡 午餐備案 (本部町)</span>
+                    <div class="backup-item">
+                        <strong>燒肉本部牧場 (本部店)</strong>：有午間套餐，環境好，就在水族館附近。
+                        <a href="https://maps.app.goo.gl/VWjyfc1REQE72QyU7" target="_blank" class="backup-link">📍地圖</a>
+                    </div>
+                    <div class="backup-item">
+                        <strong>花人逢 (Kajinhou)</strong>：古民家景觀披薩，風景極美，但需排隊。
+                        <a href="https://maps.app.goo.gl/RsdJTSodjwfDiS8GA" target="_blank" class="backup-link">📍地圖</a>
+                    </div>
+                </div>
+
+                <br>
+                <span class="drive-info">🚗 車程：約 30 分鐘 (14 km)</span>
+            </div>
+            <div class="timeline-item play">
+                <span class="time">13:15</span>
+                <div class="activity-name">🐋 美麗海水族館</div>
+                <div class="desc">車停 P7 立體停車場。</div>
+                <div class="note">
+                    <strong>☕️ 下午茶攻略：</strong>進館後直奔 <strong>Ocean Blue 咖啡廳</strong>，避開午餐人潮，點飲料坐在水槽邊看鯨鯊。
+                </div>
+                <a href="https://maps.app.goo.gl/tVP4LSNSiW9JgAbX8" target="_blank" class="map-btn">📍 Google Map</a>
+                <br>
+                <span class="drive-info">🚗 車程：約 3 分鐘 (1 km)</span>
+            </div>
+            <div class="timeline-item play">
+                <span class="time">16:00</span>
+                <div class="activity-name">🐃 備瀨福木林道</div>
+                <div class="desc">體驗：<strong>搭乘水牛車</strong> (長輩坐著最舒服)。</div>
+                <div class="note">❌ 禁止：長輩騎站立式滑板車。</div>
+                <a href="https://maps.app.goo.gl/aPkKLgaaveGzmMQK6" target="_blank" class="map-btn">📍 Google Map</a>
+                <br>
+                <span class="drive-info">🚗 車程：約 5 分鐘 (2 km)</span>
+            </div>
+            <div class="timeline-item food">
+                <span class="time">18:00</span>
+                <div class="activity-name">🍴 晚餐</div>
+                <div class="desc">燒肉本部牧場 (本部店) 或 超市輕食。</div>
+                <div class="note">住宿：Riverside Yofuke AFP Villa (續住)</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="day6" class="day-section">
+        <div class="day-header">
+            <span class="day-badge">2/25 (三) Day 6</span>
+            <span class="day-title">古宇利島慢遊</span>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item move">
+                <span class="time">10:00</span>
+                <div class="activity-name">🚗 出發 (不退房)</div>
+                <div class="desc">睡到自然醒。</div>
+                <br>
+                <span class="drive-info">🚗 車程：約 30 分鐘 (18 km)</span>
+            </div>
+            <div class="timeline-item play">
+                <span class="time">10:30</span>
+                <div class="activity-name">🌉 古宇利大橋 (南端)</div>
+                <div class="desc">車停 Chura Terrace 停車場，平地拍照，不走沙灘。</div>
+                <a href="https://maps.app.goo.gl/9oDedbFUpqEgFpid9" target="_blank" class="map-btn">📍 Google Map</a>
+                <br>
+                <span class="drive-info">🚗 車程：約 5 分鐘 (3 km)</span>
+            </div>
+            <div class="timeline-item play">
+                <span class="time">11:30</span>
+                <div class="activity-name">🐚 古宇利海洋塔</div>
+                <div class="desc">搭自動遊園車 + 電梯上塔。</div>
+                <a href="https://maps.app.goo.gl/h3ty98VrbDnXwEMz7" target="_blank" class="map-btn">📍 Google Map</a>	
+                <div class="note">
+                    🍴 <strong>午餐：</strong>塔內 <strong>Ocean Blue 餐廳</strong> 或附近的 <strong>LOTA</strong> (景觀好)。<br>
+                    若要吃蝦蝦飯，請注意樓梯。
+                </div>
+                
+                <div class="backup-box">
+                    <span class="backup-title">💡 午餐備案 (古宇利島)</span>
+                    <div class="backup-item">
+                        <strong>Kouri Shrimp (蝦蝦飯)</strong>：網紅名店，可外帶去車上或停車場吃。
+                        <a href="https://www.google.com/maps/search/?api=1&query=Kouri+Shrimp" target="_blank" class="backup-link">📍地圖</a>
+                    </div>
+                    <div class="backup-item">
+                        <strong>Shirasa 食堂 (しらさ食堂)</strong>：提供海膽丼 (視季節)、定食，有戶外座位。
+                        <a href="https://www.google.com/maps/search/?api=1&query=Shirasa+Shokudo" target="_blank" class="backup-link">📍地圖</a>
+                    </div>
+                </div>
+
+                <a href="https://www.google.com/maps/search/Kouri+Ocean+Tower" target="_blank" class="map-btn">📍 Google Map</a>
+                <br>
+                <span class="drive-info">🚗 車程：約 25 分鐘 (13 km)</span>
+            </div>
+            <div class="timeline-item play">
+                <span class="time">15:00</span>
+                <div class="activity-name">🍍 名護鳳梨園 (依體力加碼)</div>
+                <div class="desc">全程坐無人自動車，有恐龍區，輕鬆好逛，但有一小段路會需要走。</div>
+                <a href="https://www.google.com/maps/search/Nago+Pineapple+Park" target="_blank" class="map-btn">📍 Google Map</a>
+                <br>
+                <span class="drive-info">🚗 車程：約 25 分鐘 (13 km)</span>
+            </div>
+            <div class="timeline-item stay">
+                <span class="time">18:00</span>
+                <div class="activity-name">🏨 回飯店 / 晚餐</div>
+                <div class="desc">晚餐：名護市區或超市買回飯店吃。</div>
+                <div class="note">住宿：Riverside Yofuke AFP Villa (續住)</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="day7" class="day-section">
+        <div class="day-header">
+            <span class="day-badge">2/26 (四) Day 7</span>
+            <span class="day-title">回程與採買</span>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item move">
+                <span class="time">10:00</span>
+                <div class="activity-name">🚗 退房 & 南下</div>
+                <div class="desc">行李全上車。</div>
+                <br>
+                <span class="drive-info">🚗 車程：約 60~70 分鐘 (55 km) *走高速公路</span>
+            </div>
+            <div class="timeline-item play">
+                <span class="time">12:00</span>
+                <div class="activity-name">🛍️ 浦添 PARCO CITY</div>
+                <div class="desc">午餐、看海、逛街、最後補貨。</div>
+                <div class="note">
+                    🍴 <strong>午餐：</strong>2F 美食街 (靠窗座位)。<br>
+                    🍰 <strong>甜點：</strong>2F 買 <strong>oHacorte 水果塔</strong> (取代港川行程)。
+                </div>
+                <a href="https://www.google.com/maps/search/PARCO+CITY+Okinawa" target="_blank" class="map-btn">📍 Google Map</a>
+                <span class="drive-info">🚗 車程：約 30 分鐘 (16 km)</span>
+                </br>
+                <br>
+                <div class="activity-name">或是 🛍️ 永旺夢樂城 (Aeon Mall Rycom)</div>
+                <div class="desc">午餐 & 最後補貨。</div>
+                <a href="https://www.google.com/maps/search/Aeon+Mall+Okinawa+Rycom" target="_blank" class="map-btn">📍 Google Map</a>
+                <br>
+                <span class="drive-info">🚗 車程：約 35 分鐘 (22 km)</span>
+            </div>
+            <div class="timeline-item move">
+                <span class="time">15:00</span>
+                <div class="activity-name">⛽️ 前往 OTS 臨空豐崎店</div>
+                <div class="desc">記得在附近加滿油。</div>
+            </div>
+            <div class="timeline-item move">
+                <span class="time">16:30</span>
+                <div class="activity-name">🚗 還車</div>
+                <div class="desc">搭乘接駁車前往機場。</div>
+            </div>
+            <div class="timeline-item move">
+                <span class="time">17:30</span>
+                <div class="activity-name">✈️ 那霸機場</div>
+                <div class="note">
+                    晚餐：<strong>國內線航廈 4F</strong> 景觀餐廳區 (選擇多，可看飛機)。<br>
+                    BR185 19:10 起飛，20:55 抵達台北。
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="shopping" class="day-section">
+        <div class="day-header">
+            <span class="day-badge" style="background-color: #ed8936;">Shopping</span>
+            <span class="day-title">🛒 購物清單 & 伴手禮攻略</span>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item shop">
+                <div class="activity-name">🏪 那霸市區 (國際通/壺川)</div>
+                <div class="desc">
+                    <ul style="padding-left: 20px; margin: 10px 0;">
+                        <li style="margin-bottom: 8px;">
+                            <strong>Donki 壺川店 (驚安殿堂)：</strong><br>
+                            比起國際通店，這裡走道寬敞、好停車、不用人擠人。藥妝、零食一次買齊。<br>
+                            <a href="https://www.google.com/maps/search/Don+Quijote+Tsubogawa" target="_blank" class="shop-link">📍地圖</a>
+                        </li>
+                        <li style="margin-bottom: 8px;">
+                            <strong>RYUBO 食品館 (B1)：</strong><br>
+                            位於縣廳前站。適合買精緻日式伴手禮 (如: 福砂屋長崎蛋糕)、高級水果、熟食。<br>
+                            <a href="https://maps.app.goo.gl/4S2E7PXSbSxWCA3P9" target="_blank" class="shop-link">📍地圖</a>
+                        </li>
+                        <li style="margin-bottom: 8px;">
+                            <strong>世豊商店 (壺屋)：</strong><br>
+                            台灣人開的傳統雜貨店。價格實惠，老闆娘親切。必買：沖繩黑糖、梅乾、昆布。<br>
+                            <em>*注意：週日公休，傍晚 18:00 關門。</em><br>
+                            <a href="https://maps.app.goo.gl/GZB6s5qarT1itcqb8" target="_blank" class="shop-link">📍地圖</a>
+                        </li>
+                        <li>
+                            <strong>MaxValu (牧志店)：</strong><br>
+                            24小時營業的大型超市。半夜補貨、買泡麵飲料最方便。<br>
+                            <a href="https://maps.app.goo.gl/V8sTPQVec2anqWaR8" target="_blank" class="shop-link">📍地圖</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item shop">
+                <div class="activity-name">🛍️ 中北部大型商場</div>
+                <div class="desc">
+                    <ul style="padding-left: 20px; margin: 10px 0;">
+                        <li style="margin-bottom: 8px;">
+                            <strong>浦添 PARCO CITY：</strong><br>
+                            目前沖繩最夯。特色：無敵海景、品牌新、有 San-A 超市。必逛：Uniqlo, Muji, Hands。<br>
+                            <a href="https://www.google.com/maps/search/PARCO+CITY+Okinawa" target="_blank" class="shop-link">📍地圖</a>
+                        </li>
+                        <li style="margin-bottom: 8px;">
+                            <strong>永旺夢樂城 (Aeon Mall Rycom)：</strong><br>
+                            沖繩最大。特色：超大水族箱、Bic Camera、大創。品牌最齊全，適合全家大小。<br>
+                            <a href="https://www.google.com/maps/search/Aeon+Mall+Okinawa+Rycom" target="_blank" class="shop-link">📍地圖</a>
+                        </li>
+                        <li>
+                            <strong>美國村 (Depot Island)：</strong><br>
+                            特色小店多，適合買特色T恤、飾品、雜貨。大國藥妝這裡也有。<br>
+                            <a href="https://www.google.com/maps/search/American+Village+Okinawa" target="_blank" class="shop-link">📍地圖</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item shop">
+                <div class="activity-name">📝 名產清單 Checklist</div>
+                <div class="desc" style="background-color: #fffaf0; padding: 15px; border-radius: 8px; border: 1px dashed #ed8936;">
+                    <ul class="checklist">
+                        <li><strong>紅芋塔 (Beni-imo Tart)：</strong>沖繩代表性甜點 (御菓子御殿)。</li>
+                        <li><strong>雪鹽餅 (Chinsuko)：</strong>宮古島雪鹽製作，鹹甜好吃。</li>
+                        <li><strong>蝦餅 (Ebisenbei)：</strong>南風堂的辣味蝦餅，超涮嘴。</li>
+                        <li><strong>沖繩黑糖：</strong>純黑糖塊或黑糖糖果 (世豊商店買便宜)。</li>
+                        <li><strong>邊銀食堂辣油：</strong>石垣島名產，拌麵神物。</li>
+                        <li><strong>Orion 啤酒周邊：</strong>T恤、毛巾、開瓶器 (美國村或唐吉訶德)。</li>
+                        <li><strong>LuLuLun 面膜 (沖繩限定)：</strong>西印度櫻桃或香檸口味。</li>
+                        <li><strong>35 Coffee：</strong>利用風化珊瑚烘焙的咖啡，只有沖繩買得到。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+	
+	<div id="packing" class="day-section">
+        <div class="day-header">
+            <span class="day-badge" style="background-color: #3182ce;">Packing</span>
+            <span class="day-title">🧳 完整裝備準備 Checklist</span>
+        </div>
+        
+        <div class="timeline">
+            <div class="timeline-item move">
+                <div class="activity-name">🆔 重要證件與財務 (Documents & Money)</div>
+                <div class="desc">
+                    <ul class="checklist">
+                        <li><strong>護照 (Passport)：</strong>正本及影本。</li>
+                        <li><strong>簽證 (Visa)：</strong>(視目的地，日本目前免簽)。</li>
+                        <li><strong>機票與行程：</strong>Visit Japan Web 截圖或紙本日程表。</li>
+                        <li><strong>台灣駕照正本 + 日文譯本：</strong>(自駕絕對必帶)。</li>
+                        <li><strong>財務：</strong>日幣現金、信用卡 (建議帶兩張)、錢包。</li>
+                        <li><strong>保險：</strong>海外旅行保險單 (旅平險/不便險)。</li>
+                        <li><strong>備份：</strong>護照用照片 (2張)、護照影本、保險影本。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item food">
+                <div class="activity-name">👕 穿著衣物與配件 (Clothing)</div>
+                <div class="desc">
+                    <ul class="checklist">
+                        <li><strong>基本衣物：</strong>T-Shirts、背心、長褲/短褲、內衣褲、襪子。</li>
+                        <li><strong>防寒/防風：</strong>夾克外套、風衣、羽絨衣、毛衣、圍巾、開襟衫。</li>
+                        <li><strong>睡衣：</strong>睡袍或舒適居家服。</li>
+                        <li><strong>鞋類：</strong>運動鞋、拖鞋、涼鞋。</li>
+                        <li><strong>配件：</strong>眼鏡、太陽眼鏡、手錶、皮帶、帽子。</li>
+                        <li><strong>雨具：</strong>摺疊傘、輕便雨衣。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item stay">
+                <div class="activity-name">🧼 日常生活與盥洗用品 (Toiletries)</div>
+                <div class="desc">
+                    <ul class="checklist">
+                        <li><strong>洗漱：</strong>牙刷、牙膏、刮鬍刀、牙線、毛巾、梳子、指甲剪。</li>
+                        <li><strong>保養：</strong>化妝水、乳液、防曬乳、護唇膏、保濕品、美髮用品、化妝用品。</li>
+                        <li><strong>清潔：</strong>洗髮精、沐浴乳、洗面乳 卸妝用品、隱形眼鏡用品。</li>
+                        <li><strong>衛生：</strong>衛生紙、濕紙巾、手帕、棉花棒。</li>
+                        <li><strong>其他：</strong>塑膠袋 (裝髒衣物)、針線包、洗衣袋、女性衛生用品、耳塞、眼罩。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item opt" style="border-left-color: #e53e3e;">
+                <div class="activity-name">💊 醫藥保健 (Medicine)</div>
+                <div class="desc">
+                    <ul class="checklist">
+                        <li><strong>個人藥品：</strong>長期服用藥物 (慢性病藥量請備足)。</li>
+                        <li><strong>常備藥：</strong>感冒藥、止痛藥、腸胃藥、止瀉藥、暈車藥。</li>
+                        <li><strong>外用藥：</strong>OK繃、消毒藥水、痠痛貼布。</li>
+                        <li><strong>保健品：</strong>維他命、B群。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item play">
+                <div class="activity-name">🔌 3C 電子與通訊 (Electronics)</div>
+                <div class="desc">
+                    <ul class="checklist">
+                        <li><strong>手機相關：</strong>手機、充電器、充電線。</li>
+                        <li><strong>電力：</strong>行動電源。</li>
+                        <li><strong>通訊：</strong>上網卡(eSIM)。</li>
+                        <li><strong>其他：</strong>相機、備用電池、記憶卡。</li>
+                        <li><strong>文具：</strong>紙、筆 (填表或備忘用)。</li>
+                        <li><strong>車用：</strong>車用手機架 (自駕帶)。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    祝全家沖繩之旅平安愉快！<br>
+    記得攜帶護照、駕照日文譯本。
+</footer>
+
+</body>
+</html>
